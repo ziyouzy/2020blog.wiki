@@ -16,5 +16,5 @@
                 err = &OpError{Op: "read", Net: c.fd.net, Source: c.fd.laddr, Addr: c.fd.raddr, Err: err}
         }
         return n, err
-}
+    }
 可返回b字节数组的总长度，所以将Transfer 结构体模型内添加一个ipresentLen属性，他会与Buf [8096]byte 实时保持同步
