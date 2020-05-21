@@ -7,7 +7,8 @@
 ### 细致分析以下conn以及conn.read():
 ### read方法的完整形式是：
 
-###func (c *conn) Read(b []byte) (int, error) {
+###  
+func (c *conn) Read(b []byte) (int, error) {
         if !c.ok() {
                 return 0, syscall.EINVAL
         }
