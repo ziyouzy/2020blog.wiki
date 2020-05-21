@@ -36,13 +36,15 @@
 ### 补充:
 ### 对于打开后File文件的写入操作：
     func main() {
-	file, _ := os.Create("tmp.txt")
-	a := "hellobyte"
-	file.WriteAt([]byte(a), 10)      //在文件file偏移量10处开始写入hellobyte
-	file.WriteString("string")　　//在文件file偏移量0处开始写入string
-	file.Write([]byte(a))                //在文件file偏移量string之后开始写入hellobyte，这个时候就会把开始利用WriteAt在offset为10处开始写入的hellobyte进行部分覆盖
-	b := make([]byte, 20)
-	file.Seek(0, 0)          　　　　//file指针指向文件开始位置
-	n, _ := file.Read(b)
-	fmt.Println(string(b[:n]))  //stringhellobytebyte，这是由于在写入过程中存在覆盖造成的
+        file, _ := os.Create("tmp.txt")
+        a := "hellobyte"
+        file.WriteAt([]byte(a), 10)      //在文件file偏移量10处开始写入hellobyte
+        file.WriteString("string")　　//在文件file偏移量0处开始写入string
+        file.Write([]byte(a))                //在文件file偏移量string之后开始写入hellobyte，这个时候就会把开始利用WriteAt在offset为10处开始写入的hellobyte进行部分覆盖
+        b := make([]byte, 20)
+        file.Seek(0, 0)          　　　　//file指针指向文件开始位置
+        n, _ := file.Read(b)
+        fmt.Println(string(b[:n]))  //stringhellobytebyte，这是由于在写入过程中存在覆盖造成的
     }
+### 由此可以看出，提供了现成的WriteAt()，WriteString()等函数，内部已经封装好大小端的设置问题
+### 或者说，文件的读写并不需要太多考虑大小端问题，而文件的传输必要的时候则需要考虑
