@@ -31,5 +31,18 @@
 ### 可以看出这里是针对存在于内存中的[]byte,也就是内存中，硬盘中，套接字都可以兼容保存，传输的数据格式
 ### 这是也是套接字需要装入后允许发送的指定格式。而golang中文件的读写（os）则有细微的不同，os.openfile可以打开生成一个*File文件：
     func Open(name string) (file *File, err error)　　　//打开一个文件，返回文件描述符，该文件描述符只有只读权限．他相当于
-    OpenFile(name string,O_RDWR,0)
+    func OpenFile(name string, flag int, perm FileMode) (file *File, err error)　//指定文件权限和打开方式打开name文件或者create文件
 ### File数据类型自动完成了各种内存变量转换为[]byte的过程，写入后直接关闭即可保存本地文件，也就是省去了上面所说的生成[]byte的步骤，这点是与套接字最大的不同，套接字很多时候需要自助根据使用环境的不同，手动将各种变量类型转化为[]byte再去发送
+### 补充:
+### 对于打开后File文件的写入操作：
+    func main() {
+	file, _ := os.Create("tmp.txt")
+	a := "hellobyte"
+	file.WriteAt([]byte(a), 10)      //在文件file偏移量10处开始写入hellobyte
+	file.WriteString("string")　　//在文件file偏移量0处开始写入string
+	file.Write([]byte(a))                //在文件file偏移量string之后开始写入hellobyte，这个时候就会把开始利用WriteAt在offset为10处开始写入的hellobyte进行部分覆盖
+	b := make([]byte, 20)
+	file.Seek(0, 0)          　　　　//file指针指向文件开始位置
+	n, _ := file.Read(b)
+	fmt.Println(string(b[:n]))  //stringhellobytebyte，这是由于在写入过程中存在覆盖造成的
+    }
