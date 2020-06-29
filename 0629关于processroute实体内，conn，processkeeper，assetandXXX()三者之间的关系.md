@@ -1,4 +1,3 @@
-### socket的conn是processroute内的必须字段，所以processroute的所有方法都可以去灵活的使用他，而需要再去调查：
 ### processroute.processkeeper()方法进行了对conn内数据的实时读取与反序列化操作
 ### 并调用assertionAndProcessMes(&mes)方法，该方法会根据反序列化所得到的结构体tag类型进行数据流向控制
 ### assertionAndProcessMes(&mes)方法在此就先不展开讨论了。
