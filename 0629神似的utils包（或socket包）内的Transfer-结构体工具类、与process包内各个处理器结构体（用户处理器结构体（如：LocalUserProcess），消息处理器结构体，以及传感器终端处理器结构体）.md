@@ -5,9 +5,9 @@
 ### 应该设计成，去实现一次“高耦合低内聚式代码段折叠”
 ### 回归正题：
 ### 对net.Conn的读取操作统一都是在ProcessKeeper() 内使用Transfer工具结构体直接完成的
-### 假如对net.Conn的写操作是在assertionAndProcessMes()内通过使用Transfer完成，那么其实是一次同级处理(虽然asertionAndProcessMes()存在于ProcessKeeper() 内部但是其只是一种高耦合低内聚的视觉折叠，代码设立思路上是平级的)
-### 但是在assertionAndProcessMes()中进行了数据流向控制后（switch分支内部）
-### 每个流控分支都根据需求不同实例化了对应的处理器结构体，而在各个处理器结构体的方法内部，才去实例化并使用了Transfer工具结构体
+### 对net.Conn的写操作是在assertionAndProcessMes()内通过使用Transfer完成，视觉上看虽然是内外层关系，但是其实只是一次同级处理(asertionAndProcessMes()存在于ProcessKeeper() 内部只是一种高耦合低内聚的视觉折叠，代码设立思路上是平级的)
+### 在assertionAndProcessMes()中进行了数据流向控制后（switch分支内部）
+### 每个流控分支都根据需求不同实例化了对应的处理器结构体，在各个处理器结构体的方法内部，才去实例化并使用了Transfer工具结构体
 ### 某些处理器的方法最后也并没有去调用Transfer工具结构体，因为某些业务需求并不需要返回给客户端数据
 ### 所以最开始所说的“神似”或“等价”并不成立
 ### transfer只是一种业务末端所需的功能较为单一的工具；
