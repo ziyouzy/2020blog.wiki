@@ -1,1 +1,0 @@
-### socket的conn是processroute内的必须字段，所以processroute的所有方法都可以去灵活的使用他，而需要再去调查，确认下，一个processroute实体是否对应一个processkeeper()携程函数，一个processkeeper函数只对应一个socket客户端连接？
