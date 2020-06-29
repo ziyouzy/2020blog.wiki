@@ -1,7 +1,7 @@
 ### 方法processkeeper()(err error)与方法assertionAndProcessMes(mes *message.Message)(err error)都属于结构体Processor
 ### 而Processor内包含Conn net.Conn字段，可以认为其继承了原生net.Conn的派生类，自己设计的派生类，当然最重要的是设计派生类的自定义方法，从而满足自己的业务需求
 ### processkeeper()和assertionAndProcessMes()就是当前业务所需的两个方法，他们都可以直接进行对net.Conn的操作
-### 而对net.conn的操作遵顼了“先读后写”原则，processkeeper()进行了“先读”，assertionAndProcessMes()进行了“后写”
+### 而对net.conn的操作遵循了“先读后写”原则，processkeeper()进行了“先读”，assertionAndProcessMes()进行了“后写”
 ### 而接下来是关键点：
 ### assertionAndProcessMes()与processkeeper()在逻辑上并不是“等价”的两个方法，processkeeper()在其函数体内部“包含着”assertionAndProcessMes()方法
 ### 这是我需要认真消化的全新的设计思路，之所以这么设计，必然有其原因：
