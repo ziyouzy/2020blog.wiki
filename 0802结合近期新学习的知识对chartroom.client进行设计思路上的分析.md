@@ -25,3 +25,33 @@
      7.服务器返回字节数组后立刻创建另一个mes结构体，进行字节数组的反序列化操作装配该结构体
      8.分析该结构体即可判断出用户是否注册成功了
 ### 总结：整体方法(函数、事件)是无过程的，是用户发起的一个注册操作，函数末尾即判断了注册结果是否有效，并告知给用户，函数的结尾即是注册需求的终结。并不会向上层（主函数）返回任何结果
+### ----
+### 再探讨Login方法，他的具体流程：
+    1.用户键盘输入用户名，密码，等身份识别变量
+    2.然后方法内部创建套接字连接远程服务端
+    3.实例化一个mes结构体并为其装配数据
+    4.将该mes结构体序列化为可以进行网络传输的字节数组
+        ps：这里和上面的Register方法几乎一样，重点在这里说一下：
+                 装配一个成型的mes结构体，需要实例化两个结构体：
+                 一个是需要（可以）被transfer发送的message.Message结构体
+                 另一个是需要被序列化并作为message.Message内部字段(string date字段)的不同类型的子结构体：
+                 如message.LoginMes或message.RegisterMes结构体
+    5.使用连接远程服务器的套接在实体(conn)直接发送字节数组（先发送字节数组长度，在发送自己数组本体，发送(conn.write()并不会阻塞线程）
+    6.实例化一个Transfer并用其等待接收(conn.read()阻塞主函数)服务器反馈的数据
+    7.数据返回后实例化一个message.Message实体，并反序列化返回的数据装配该结构体
+        ps：这里只有read使用了Transfer结构体
+                其实可以进行重构优化，在write前实例一个Transfer
+                让write于read都使用这同一个Transfer，这样才能体现出更清晰的编程思路
+    8.由于是用户在进行Login操作，所以在这里，服务器返回的数据本体也应该是一个message.LoginResMes实体
+        因此实现message.LoginResMes结构体，并作为上面message.Message的内部字段进行反序列化操作
+        获取数据，了解login事件的结果（成功or失败），如失败则退出，成功则开启后面的功能模块：
+    9-1.如登陆成功则首先获取服务器上所有在线用户的数据列表，并装配到process.userMgr.go文件内的全局变量：
+        var onlineUsers map[int]*message.User = make(map[int]*message.User, 10)
+    9-2.开启go serverProcessMes(conn)携程
+    9-3.给用户显示之后的菜单界面以供其之后的操作：
+        for {
+	    ShowMenu()
+        }
+### ------
+### 以上第9步较为复杂，在这里单独说明：
+    
