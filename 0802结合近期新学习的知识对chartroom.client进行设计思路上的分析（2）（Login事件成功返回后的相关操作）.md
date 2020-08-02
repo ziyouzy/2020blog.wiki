@@ -19,7 +19,7 @@
 ### 20200802-11:58目前userMgr并不像userprocess那样设计了一个结构体，是否也去设计一个才更符合代码逻辑呢？这个问题其实和搞懂Transfer的真实逻辑含义是一样重要的，都能帮助我更加强化对编程理念的理解与思路
 ### ----
 ### 从根本开始去理解，userProcess结构体主要负责三件事：
- 1.login
- 2.register
- 3.login成功后开启登陆后所需调用的serverProcessMes()服务与ShowMenu() 服务
+    1.login
+    2.register
+    3.login成功后开启登陆后所需调用的serverProcessMes()服务与ShowMenu() 服务
 ### ShowMenu() 服务：
