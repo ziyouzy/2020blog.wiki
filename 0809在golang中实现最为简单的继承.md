@@ -47,5 +47,5 @@
         b.Run()
         /*因为实现了golang的默认接口，所以这里相当于调用了子类的func (p *Train) String() string {}方法*/
         fmt.Printf("%s", &b)
-}
+    }
 ### 这就是golang继承的特性体现
