@@ -7,3 +7,5 @@
 ### 还是算了吧，要想用外部包引用，还是先学学github吧
     简单明了的好文：
     https://www.cnblogs.com/du-hong/p/9921214.html
+### 知乎的问题大全：
+    https://www.zhihu.com/search?type=content&q=go%20mod
