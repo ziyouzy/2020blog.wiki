@@ -5,3 +5,5 @@
 ### 另一篇比较详细的介绍，其中包括很有用的热加载
 ### 可以实现前端ui修改配置后，后端立刻热加载并更新相关配置:
 >https://studygolang.com/articles/26215?fr=sidebar
+### 好文章:
+>https://www.cnblogs.com/cnblogs-wangzhipeng/p/9484460.html
