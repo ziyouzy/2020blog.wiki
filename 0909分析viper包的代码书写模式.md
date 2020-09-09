@@ -99,3 +99,42 @@
 >viper.GetIntSlice()
 ### java中的new操作可以给类起名字（属于某个结构体实例化时起变量名）
 ### golang中则可以在引入包时起名字(属于引入某个包时给这个包起别名)
+
+### ====
+### 再观察517行的例子:
+    func AddSecureRemoteProvider(provider, endpoint, path, secretkeyring string) error {
+	return v.AddSecureRemoteProvider(provider, endpoint, path, secretkeyring)
+    }
+
+    func (v *Viper) AddSecureRemoteProvider(provider, endpoint, path, secretkeyring string) error {
+	if !stringInSlice(provider, SupportedRemoteProviders) {
+		return UnsupportedRemoteProviderError(provider)
+	}
+	if provider != "" && endpoint != "" {
+		jww.INFO.Printf("adding %s:%s to remote provider list", provider, endpoint)
+		rp := &defaultRemoteProvider{
+			endpoint:      endpoint,
+			provider:      provider,
+			path:          path,
+			secretKeyring: secretkeyring,
+		}
+		if !v.providerPathExists(rp) {//重点1
+			v.remoteProviders = append(v.remoteProviders, rp)
+		}
+	}
+	return nil
+    }
+
+    func (v *Viper) providerPathExists(p *defaultRemoteProvider) bool {//重点2
+	for _, y := range v.remoteProviders {
+		if reflect.DeepEqual(y, p) {
+			return true
+		}
+	}
+	return false
+    }
+### 可以看到，如果实体的某一个公有方法需要一个不希望暴露给外部(私有)的功能（方法），则这个私有方法要紧跟着这个公有方法，从而才可以不乱，需要查看源代码时才比较会省心，省精力
+# 似乎这里引出了一个代码的书写约定：
+>比如func (v *Viper)providerPathExistszhe()这个方法，他紧跟着func(v *Viper) AddSecureRemoteProvider()并不能说明什么问题
+>而因为func (v *Viper)providerPathExistszhe()出现在了此处（540行），所以在540行之后就禁止再去使用func (v *Viper)providerPathExistszhe()这个方法了
+>这样也可以让需要查看源代码时才比较会省心，省精力
