@@ -144,10 +144,10 @@
 ### 我需要休息一会了，感觉好累。
 ### 我在寻找那些公共函数下衔接公共方法下再衔接私有方法的代码段（三者重名，如func GetIt()->(this *viper)func GetIt()->(this *viper)func getIt() ）
 ### 其实也不用找了，这种情况只是用来说明getIt()函数绝对存在被其他代码段位置（其他方法）调用的情况
-### 而上面的只存在大写，则说明该方法绝对不会被其他方法调用（已确认，这个成立）
+### 而上面的只存在大写，则说明该方法绝对不会被其他方法调用（！！！已确认，这个成立！！！）
 ### 但是他可能会存在同名且小写的变量(如"getIt bool")，作为Viper实体的内部字段，同时会再(this *viper)func getIt()内部被调用,具体举例：
->viper结构体内的allowEmptyEnv bool字段
->其存在相关函数以及结构体的关联方法(436行)：
+### 首先Viper结构体内的allowEmptyEnv bool字段（也就是后面的v.allowEmptyEnv）
+### 其存在相关函数以及结构体的关联方法(436行)：
     // AllowEmptyEnv tells Viper to consider set,
     // but empty environment variables as valid values instead of falling back.
     // For backward compatibility reasons this is false by default.
@@ -155,3 +155,11 @@
     func (v *Viper) AllowEmptyEnv(allowEmptyEnv bool) {
         v.allowEmptyEnv = allowEmptyEnv
     }
+### 书写思路也是在于，虽然重名了，但是也可以把“某件事说清楚”，或者说，重名比不重名更能说情某件事，或者更能说明白写这几行代码是想要做什么
+### 回到上面，再次提醒自己一件事：
+# 一个结构体自身的方法只会有两种情况：
+# 一种是绝对会被其他方法调用
+# 一种是绝对不会
+# 我们通过“只存在一个首字母大写的方法”与"同时存在首字母大写，首字母小写，但名字相同"
+# 这两种格式100%去加以区分
+# 从而让查看源代码时才比较会省心，省精力
