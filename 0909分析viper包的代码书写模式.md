@@ -1,0 +1,99 @@
+### 源代码存在于：
+>https://github.com/spf13/viper/blob/master/viper.go
+### 在第62行实例化了viper实体:
+    var v *Viper
+### 在第800行左右存在这书写模式的鲜明体现：
+    func GetString(key string) string { return v.GetString(key) }
+    func (v *Viper) GetString(key string) string {
+	return cast.ToString(v.Get(key))
+    }
+
+    // GetBool returns the value associated with the key as a boolean.
+    func GetBool(key string) bool { return v.GetBool(key) }
+    func (v *Viper) GetBool(key string) bool {
+	return cast.ToBool(v.Get(key))
+    }
+
+    // GetInt returns the value associated with the key as an integer.
+    func GetInt(key string) int { return v.GetInt(key) }
+    func (v *Viper) GetInt(key string) int {
+	return cast.ToInt(v.Get(key))
+    }
+
+    // GetInt32 returns the value associated with the key as an integer.
+    func GetInt32(key string) int32 { return v.GetInt32(key) }
+    func (v *Viper) GetInt32(key string) int32 {
+	return cast.ToInt32(v.Get(key))
+    }
+
+
+    // GetFloat64 returns the value associated with the key as a float64.
+    func GetFloat64(key string) float64 { return v.GetFloat64(key) }
+    func (v *Viper) GetFloat64(key string) float64 {
+	    return cast.ToFloat64(v.Get(key))
+    }
+
+    // GetTime returns the value associated with the key as time.
+    func GetTime(key string) time.Time { return v.GetTime(key) }
+    func (v *Viper) GetTime(key string) time.Time {
+	return cast.ToTime(v.Get(key))
+    }
+
+
+    // GetIntSlice returns the value associated with the key as a slice of int values.
+    func GetIntSlice(key string) []int { return v.GetIntSlice(key) }
+    func (v *Viper) GetIntSlice(key string) []int {
+	return cast.ToIntSlice(v.Get(key))
+    }
+### 第一个感觉是这样写以后就不用费尽心思去找如"func GetIntSlice(key string) []int { return v.GetIntSlice(key) }"这个函数是怎么实现的了
+### 同时，个人分析这么写最重要的目的是为了实现一种对包使用者来说更为简单的使用方式:
+>比如说，当引入包后，就出是化了Viper实体，同时如果包名是viper，则可以直接通过viper.GetIntSlice("传入参数")的方式使用某个功能
+>而不用采用viper.V.GetIntSlice("传入参数")的方式
+>也就是真正做到了"包"既是实体的逻辑意义
+>这会带来一种非常优雅的感觉
+### 回顾源妹的项目cn/test/dao/UserDaoTest.java:
+    package cn.test.dao;
+
+    import cn.dao.IUserDao;
+    import cn.dao.impl.UserDaoImpl;//重点1
+    import cn.entity.User;
+
+
+    public class UserDaoTest {
+        public static void main(String[] args) {
+            UserDaoTest userDaoTest = new UserDaoTest();
+            userDaoTest.testSelectUserById();
+        }
+
+        IUserDao userDao = new UserDaoImpl();//重点2
+
+        public void testSelectUserById(){
+            User user = userDao.selectUserById(2);
+            System.out.println(user);
+        }
+    }
+### 而"import cn.dao.impl.UserDaoImpl.java"包的目标结构体则是这样的：
+    public class UserListDaoImpl implements IUserListDao {
+        @Override
+        public List<User> selectUsers() {
+             // 初始化一个 返回给调用者的集合
+            List<User> list = new ArrayList<>();
+            // 循环数据源中的数据，把每一个数据获取出来
+            for(User user: UserList.users){
+                // 创建一个新的对象，将数据源的数据，拿出来
+                User user1 = new User(user.getId(),
+                    user.getUsername(),
+                    user.getPassword(),
+                    user.getNickname(),
+                    user.getAge(),
+                    user.getCity());
+            // 将新的数据，放入到返回的集合中
+            list.add(user1);
+        }
+        return list;
+    }
+### 可以看到，在写java代码时，当引入一个包，如果.java文件名与文件内所书写的类名一样，则首先用new进行创建，之后和c++的类采用同样的方式使用即可
+### 虽然go语言中引入包后，如果包本身会实现某个实体则可以不做类似new的相关操作直接使用，尽管很省事少了一步，但是却不够优雅：
+>如上面举例viper.V.GetIntSlice()
+### 但是通过viper作者的方式则可以弥补这一问题，最终回归了：
+>viper.GetIntSlice()
