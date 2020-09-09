@@ -134,7 +134,24 @@
 	return false
     }
 ### 可以看到，如果实体的某一个公有方法需要一个不希望暴露给外部(私有)的功能（方法），则这个私有方法要紧跟着这个公有方法，从而才可以不乱，需要查看源代码时才比较会省心，省精力
-# 似乎这里引出了一个代码的书写约定：
+# 似乎这里引出了一个代码的书写约定（没有这个约定，是我想错了）：
 >比如func (v *Viper)providerPathExistszhe()这个方法，他紧跟着func(v *Viper) AddSecureRemoteProvider()并不能说明什么问题
 >而因为func (v *Viper)providerPathExistszhe()出现在了此处（540行），所以在540行之后就禁止再去使用func (v *Viper)providerPathExistszhe()这个方法了
 >这样也可以让需要查看源代码时才比较会省心，省精力
+# 然而在552行的searchMap方法，作者打破了这个约定（在1042行也被使用）
+### 也就是说，功能高度相关的一类方法还是尽量写在一起，还是这样比较方便以后查阅
+### ====
+### 我需要休息一会了，感觉好累。
+### 我在寻找那些公共函数下衔接公共方法下再衔接私有方法的代码段（三者重名，如func GetIt()->(this *viper)func GetIt()->(this *viper)func getIt() ）
+### 其实也不用找了，这种情况只是用来说明getIt()函数绝对存在被其他代码段位置（其他方法）调用的情况
+### 而上面的只存在大写，则说明该方法绝对不会被其他方法调用（已确认，这个成立）
+### 但是他可能会存在同名且小写的变量(如"getIt bool")，作为Viper实体的内部字段，同时会再(this *viper)func getIt()内部被调用,具体举例：
+>viper结构体内的allowEmptyEnv bool字段
+>其存在相关函数以及结构体的关联方法(436行)：
+    // AllowEmptyEnv tells Viper to consider set,
+    // but empty environment variables as valid values instead of falling back.
+    // For backward compatibility reasons this is false by default.
+    func AllowEmptyEnv(allowEmptyEnv bool) { v.AllowEmptyEnv(allowEmptyEnv) }
+    func (v *Viper) AllowEmptyEnv(allowEmptyEnv bool) {
+        v.allowEmptyEnv = allowEmptyEnv
+    }
