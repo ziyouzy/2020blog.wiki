@@ -19,3 +19,5 @@
 ### 我还是先研究下单例模式的线程安全了
 # 恩，不错，超好的文章：
 >http://www.mamicode.com/info-detail-2748087.html
+好文：
+>https://www.cnblogs.com/xll1025/p/11366233.html
