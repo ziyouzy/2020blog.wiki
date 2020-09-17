@@ -1,0 +1,6 @@
+### 我或许必须用流水线模式去重构了，核心文章：
+>https://blog.csdn.net/m0_43499523/article/details/86483484?utm_medium=distribute.pc_aggpage_search_result.none-task-blog-2~all~first_rank_v2~rank_v25-1-86483484.nonecase&utm_term=golang%20%E5%8A%A0%E9%94%81%20%E7%AE%A1%E9%81%93
+### 他的三篇子文章同样重要：
+>Golang并发模型：轻松入门流水线模型
+>Golang并发模型：轻松入门流水线FAN模式
+>Golang并发模型：并发协程的优雅退出
