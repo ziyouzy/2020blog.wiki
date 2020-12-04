@@ -32,3 +32,5 @@
     func (t Time) Location() *Location
     func (t Time) Zone() (name string, offset int)
     func (t Time) Unix() int64
+### 各类时间戳以及换算:
+    https://blog.csdn.net/mirage003/article/details/80822608
