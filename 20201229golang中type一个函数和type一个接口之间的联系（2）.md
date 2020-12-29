@@ -8,7 +8,7 @@
 		}
 	}
 ### 这里其实是两个步骤:
-	var collectOneClientMsg func(chan []byte,string)
+        var collectOneClientMsg func(chan []byte,string)
         collectOneClientMsg =func(oneClientCh chan []byte,ip string) {
 		_ =ip
 		for b := range oneClientCh{/*阀门*/
