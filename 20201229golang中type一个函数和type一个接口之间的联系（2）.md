@@ -1,19 +1,17 @@
 ### 继续拿这个函数变量探讨问题：
-	collectOneClientMsg := func(oneClientCh chan []byte,ip string) {
-		//某一个客户连接的销毁，该事件最终会让这个函数销毁，但不会影响更上层了
-		defer wg.Done();        defer delete(p.ConnMap,ip);        defer fmt.Println("该设备5秒无应答，连接将会从map中删除：",ip)
-		for b := range oneClientCh{/*阀门*/
-			ch <-b
-			//fmt.Println("设备在线：",p.ConnMap[strings.Split(ip,":")[0]])
-		}
-	}
+    collectOneClientMsg := func(oneClientCh chan []byte,ip string) {
+        defer wg.Done();        defer delete(p.ConnMap,ip);        defer fmt.Println("该设备5秒无应答，连接将会从map中删除：",ip)
+        for b := range oneClientCh{
+            ch <-b
+        }
+    }
 ### 这里其实是两个步骤:
         var collectOneClientMsg func(chan []byte,string)
         collectOneClientMsg =func(oneClientCh chan []byte,ip string) {
-		_ =ip
-		for b := range oneClientCh{/*阀门*/
-			_ = b
-		}
+	    _ =ip
+	    for b := range oneClientCh{/*阀门*/
+	        _ = b
+	    }
 	}
 	ch := make(chan []byte)
 	collectOneClientMsg(ch,"test")
