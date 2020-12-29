@@ -11,7 +11,7 @@
 	    _ =ip
 	    for b := range oneClientCh{/*阀门*/
 	        _ = b
-	    }
+            }
         }
 	ch := make(chan []byte)
 	collectOneClientMsg(ch,"test")
