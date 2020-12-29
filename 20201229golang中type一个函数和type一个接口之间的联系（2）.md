@@ -6,15 +6,15 @@
         }
     }
 ### 这里其实是两个步骤:
-        var collectOneClientMsg func(chan []byte,string)
-        collectOneClientMsg =func(oneClientCh chan []byte,ip string) {
-	    _ =ip
-	    for b := range oneClientCh{/*阀门*/
-	        _ = b
-            }
+    var collectOneClientMsg func(chan []byte,string)
+    collectOneClientMsg =func(oneClientCh chan []byte,ip string) {
+        _ =ip
+        for b := range oneClientCh{/*阀门*/
+            _ = b
         }
-	ch := make(chan []byte)
-	collectOneClientMsg(ch,"test")
+    }
+    ch := make(chan []byte)
+    collectOneClientMsg(ch,"test")
 ### 这样是可以编译通过的，如果把参数表内末尾的ip string换成ip int则会编译出错，神似接口赋值
 # 其实更像这个！！！！
 	var i int 
