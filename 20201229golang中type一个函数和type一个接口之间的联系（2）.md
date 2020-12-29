@@ -12,7 +12,7 @@
 	    for b := range oneClientCh{/*阀门*/
 	        _ = b
 	    }
-	}
+        }
 	ch := make(chan []byte)
 	collectOneClientMsg(ch,"test")
 ### 这样是可以编译通过的，如果把参数表内末尾的ip string换成ip int则会编译出错，神似接口赋值
