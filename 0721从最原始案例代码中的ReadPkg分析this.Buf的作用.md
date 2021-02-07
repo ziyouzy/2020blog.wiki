@@ -1,3 +1,4 @@
+
     type Transfer struct {
 	//分析它应该有哪些字段
 	Conn net.Conn
